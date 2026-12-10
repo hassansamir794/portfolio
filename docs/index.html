@@ -9,7 +9,28 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="preload" as="style" href="./build/assets/app-CqUnST9l.css" /><link rel="modulepreload" href="./build/assets/app-DMsN-rLE.js" /><link rel="stylesheet" href="./build/assets/app-CqUnST9l.css" /><script type="module" src="./build/assets/app-DMsN-rLE.js"></script></head>
+    <link rel="preload" as="style" href="./build/assets/app-CqUnST9l.css" /><link rel="modulepreload" href="./build/assets/app-DMsN-rLE.js" /><link rel="stylesheet" href="./build/assets/app-CqUnST9l.css" /><script type="module" src="./build/assets/app-DMsN-rLE.js"></script><style>
+@media (prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+#motion-progress{position:fixed;top:0;left:0;width:100%;height:3px;background:#c87b45;transform:scaleX(0);transform-origin:left;z-index:9999;pointer-events:none}
+.hero-copy h1,.hero-bottom,.portrait-wrap{animation:hs-enter .85s cubic-bezier(.2,.7,.2,1) both}
+.hero-bottom{animation-delay:.18s}.portrait-wrap{animation-delay:.12s}
+@keyframes hs-enter{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+.status-dot{animation:hs-pulse 2.5s infinite}
+@keyframes hs-pulse{50%{box-shadow:0 0 0 7px transparent}0%,100%{box-shadow:0 0 0 0 currentColor}}
+.hero-copy h1 span,.section-heading h2 span{transition:filter .3s}
+.hero-copy h1:hover span{filter:brightness(1.2)}
+.hs-reveal{opacity:0;translate:0 24px;transition:opacity .65s ease,translate .65s cubic-bezier(.2,.7,.2,1);transition-delay:var(--hs-delay,0ms)}
+.hs-reveal.hs-visible,.hs-reveal:focus-within{opacity:1;translate:0 0}
+.project-visual{transition:transform .25s ease-out;transform:perspective(900px) rotateX(var(--hs-x,0deg)) rotateY(var(--hs-y,0deg))}
+.skill-group,.tag-list li,.project-link,.text-link,.contact-email{transition:translate .25s,filter .25s,box-shadow .25s}
+@media(hover:hover){.skill-group:hover{translate:0 -5px;box-shadow:0 12px 24px #00000012}.tag-list li:hover,.project-link:hover,.text-link:hover,.contact-email:hover{translate:0 -3px;filter:brightness(1.12)}}
+.scroll-cue span{display:inline-block;animation:hs-bob 2s ease-in-out infinite}
+@keyframes hs-bob{50%{translate:0 5px}}
+.portrait-stamp{animation:hs-bob 4s ease-in-out infinite}
+}
+</style>
+</head>
 <body>
     <header class="site-header">
         <a class="wordmark" href="#top" aria-label="Hassan Samir, home">HS<span>.</span></a>
@@ -202,6 +223,16 @@
 <script>
   document.getElementById("contact-link").href =
     "mailto:hassansamirf2" + "@" + "gmail.com";
+</script>
+<script>
+(()=>{const motion=matchMedia('(prefers-reduced-motion: no-preference)');if(!motion.matches)return;
+const bar=document.createElement('div');bar.id='motion-progress';bar.setAttribute('aria-hidden','true');document.body.append(bar);
+const progress=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+Math.min(1,Math.max(0,max>0?scrollY/max:0))+')'};
+addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);progress();
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('hs-visible');observer.unobserve(e.target)}})},{threshold:.08});
+document.querySelectorAll('.section-heading,.intro-layout > div,.project-info,.project-visual,.experience-item,.certificate-figure,.certificate-details article,.additional-certificates,.skill-group,.languages-row,.contact-inner > *').forEach((el,i)=>{el.style.setProperty('--hs-delay',((i%3)*70)+'ms');el.classList.add('hs-reveal');observer.observe(el)});}
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.project-visual').forEach(el=>{el.addEventListener('pointermove',e=>{if(!motion.matches)return;const b=el.getBoundingClientRect();el.style.setProperty('--hs-x',((.5-(e.clientY-b.top)/b.height)*7)+'deg');el.style.setProperty('--hs-y',(((e.clientX-b.left)/b.width-.5)*7)+'deg')});el.addEventListener('pointerleave',()=>{el.style.removeProperty('--hs-x');el.style.removeProperty('--hs-y')})})}
+})();
 </script>
 </body>
 </html>
