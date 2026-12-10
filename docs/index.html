@@ -59,6 +59,13 @@ html{scroll-behavior:smooth}
     .project-link span { display: inline-block; transition: translate 180ms ease-out; }
     .project-link:is(:hover, :focus-visible) span { translate: 3px -3px; }
 }
+.contribution strong {display:block}
+.project-detail {margin:1rem 0;padding:.8rem 0;border-block:1px solid currentColor}
+.project-detail summary {cursor:pointer;font-weight:700}
+.project-detail label,.robot-inputs dt {display:block;margin-top:1rem;font-weight:700}
+.project-detail input {display:block;width:100%;box-sizing:border-box;padding:.55rem;margin:.35rem 0;font:inherit}
+.project-detail button {padding:.55rem .85rem;cursor:pointer;font:inherit}
+.robot-inputs dd {margin:.2rem 0 .8rem}
 </style>
 </head>
 <body>
@@ -130,6 +137,7 @@ html{scroll-behavior:smooth}
                     <div class="project-meta"><span>WEB APPLICATION</span><span>ACADEMIC PROJECT</span></div>
                     <h3>Smart Pharmacy<br>Management System</h3>
                     <p>A multi-user inventory system for managing medicines, suppliers, and stock batches, with expiry alerts and role-based access for admins and staff.</p>
+                    <p class="contribution"><strong>My contribution</strong> I designed the MySQL database and implemented inventory and sales management in Laravel.</p>
                     <ul class="tag-list" aria-label="Technologies"><li>Laravel</li><li>PHP</li><li>MySQL</li><li>Blade</li></ul>
                     <a class="project-link" href="https://github.com/hassansamir794/smart-pharmacy" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
                 </div>
@@ -148,8 +156,21 @@ html{scroll-behavior:smooth}
                     <div class="project-meta"><span>MARKETPLACE</span><span>WEB APPLICATION</span></div>
                     <h3>Rasan Market</h3>
                     <p>A Laravel marketplace with admin tools for products and categories, plus a customer storefront for browsing, searching, and filtering featured products. It also displays dynamic store opening hours.</p>
+                    <p class="contribution"><strong>My contribution</strong> I built the Laravel catalog workflow so staff can manage products and customers can search the storefront.</p>
                     <ul class="tag-list" aria-label="Technologies and features"><li>Laravel</li><li>Role-based access</li><li>Product catalog</li><li>Search &amp; filters</li><li>Store status</li></ul>
                     <a class="project-link" href="https://github.com/hassansamir794/market-project" target="_blank" rel="noreferrer">View repository <span aria-hidden="true">↗</span></a>
+                    <details class="project-detail">
+                        <summary>Try the catalog demo</summary>
+                        <p>Interactive example · sample data</p>
+                        <form id="catalog-sample">
+                            <label>Admin · Product name <input name="product" value="Canvas tote" required maxlength="60"></label>
+                            <button>Save to demo catalog</button>
+                        </form>
+                        <div id="demo-shop" hidden>
+                            <label>Storefront · Search <input id="demo-query" type="search" placeholder="Search products"></label>
+                            <p id="demo-result" role="status"></p>
+                        </div>
+                    </details>
                 </div>
             </article>
             <article class="project project-reverse">
@@ -162,6 +183,10 @@ html{scroll-behavior:smooth}
                     <div class="project-meta"><span>AUTONOMOUS ROBOTICS</span><span>GRADUATION PROJECT</span></div>
                     <h3>GPS-Based<br>Delivery Robot</h3>
                     <p>An autonomous delivery robot using GPS coordinates and a digital compass for navigation, ultrasonic sensors for obstacle avoidance, and Bluetooth for monitoring.</p>
+                    <details class="project-detail"><summary>How the robot works</summary>
+                        <dl class="robot-inputs"><dt>GPS → Arduino</dt><dd>Supplies the robot’s position for navigation.</dd><dt>Compass → Arduino</dt><dd>Measures heading so the robot can correct its direction.</dd><dt>Ultrasonic sensors → Arduino</dt><dd>Detect nearby obstacles along the route.</dd><dt>Bluetooth ↔ Arduino</dt><dd>Provides a wireless link for monitoring and control.</dd></dl>
+                    </details>
+                    <p class="contribution"><strong>My contribution</strong> I designed and built the Arduino Mega 2560 robot and integrated its navigation, obstacle detection, and Bluetooth monitoring.</p>
                     <ul class="tag-list" aria-label="Technologies"><li>Arduino Mega 2560</li><li>GPS</li><li>Ultrasonic</li><li>Bluetooth</li></ul>
                 </div>
             </article>
@@ -263,6 +288,26 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 document.querySelectorAll('.section-heading,.intro-layout > div,.project-info,.project-visual,.experience-item,.certificate-figure,.certificate-details article,.additional-certificates,.skill-group,.languages-row,.contact-inner > *').forEach((el,i)=>{el.style.setProperty('--hs-delay',((i%3)*70)+'ms');el.classList.add('hs-reveal');observer.observe(el)});}
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.project-visual').forEach(el=>{el.addEventListener('pointermove',e=>{if(!motion.matches)return;const b=el.getBoundingClientRect();el.style.setProperty('--hs-x',((.5-(e.clientY-b.top)/b.height)*7)+'deg');el.style.setProperty('--hs-y',(((e.clientX-b.left)/b.width-.5)*7)+'deg')});el.addEventListener('pointerleave',()=>{el.style.removeProperty('--hs-x');el.style.removeProperty('--hs-y')})})}
 })();
+</script>
+<script>
+const catalog = document.getElementById('catalog-sample');
+const search = document.getElementById('demo-query');
+let sampleProduct = '';
+function showProduct() {
+    const match = sampleProduct.toLowerCase().includes(search.value.trim().toLowerCase());
+    document.getElementById('demo-result').textContent = match ? '1 product · ' + sampleProduct : 'No matching products.';
+}
+catalog.addEventListener('submit', event => {
+    event.preventDefault();
+    const name = catalog.elements.product.value.trim();
+    if (!name) { catalog.elements.product.focus(); return; }
+    sampleProduct = name;
+    document.getElementById('demo-shop').hidden = false;
+    search.value = '';
+    showProduct();
+    search.focus();
+});
+search.addEventListener('input', showProduct);
 </script>
 </body>
 </html>
